@@ -88,18 +88,45 @@ function Home() {
 
   return (
     <div className={`max-w-3xl mx-auto p-6 mt-24 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-      <h1 className="text-2xl font-bold mb-6">Order Medicine</h1>
+      <div className="mb-8">
+        <div className="inline-block mb-4 px-4 py-2 rounded-full backdrop-blur-md bg-primary-100/50 dark:bg-primary-900/20 border border-primary-200/50 dark:border-primary-700/50">
+          <span className="text-sm font-semibold text-primary-700 dark:text-primary-300">New Order</span>
+        </div>
+        <h1 className="text-4xl font-bold mb-3 bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent">
+          Order Medicine
+        </h1>
+        <p className={`text-lg ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
+          Upload your prescription and we'll deliver it to your doorstep
+        </p>
+      </div>
+      
       {successMsg && (
-        <div className="mb-4 p-4 rounded-lg bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 animate-fade-in">
-          {successMsg}
+        <div className="mb-6 p-5 rounded-2xl bg-gradient-to-r from-green-100 to-emerald-100 dark:from-green-900/30 dark:to-emerald-900/30 border border-green-200 dark:border-green-700 text-green-800 dark:text-green-200 shadow-lg">
+          <div className="flex items-center space-x-3">
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span className="font-semibold">{successMsg}</span>
+          </div>
         </div>
       )}
       {errors.apiError && (
-        <div className="mb-4 p-4 rounded-lg bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200 animate-fade-in">
-          {errors.apiError}
+        <div className="mb-6 p-5 rounded-2xl bg-gradient-to-r from-red-100 to-rose-100 dark:from-red-900/30 dark:to-rose-900/30 border border-red-200 dark:border-red-700 text-red-800 dark:text-red-200 shadow-lg">
+          <div className="flex items-center space-x-3">
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span className="font-semibold">{errors.apiError}</span>
+          </div>
         </div>
       )}
-      <form onSubmit={handleSubmit} className="space-y-6">
+      
+      <div className={`rounded-3xl backdrop-blur-xl border p-8 shadow-2xl ${
+        isDarkMode 
+          ? 'bg-gradient-to-br from-gray-800/90 to-gray-900/90 border-gray-700/50' 
+          : 'bg-white/90 border-gray-200/50'
+      }`}>
+        <form onSubmit={handleSubmit} className="space-y-6">
         <FormInput
           label="Receiver Name"
           name="receiverName"
@@ -150,26 +177,68 @@ function Home() {
 
         {/* File upload */}
         <div>
-          <label className="block text-sm font-medium mb-1">Upload Prescription (PDF or Image) <span className="text-red-500">*</span></label>
-          <input
-            type="file"
-            accept=".jpg,.jpeg,.png,.pdf"
-            onChange={handleFileChange}
-            className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary-600 file:text-white hover:file:bg-primary-700 cursor-pointer"
-          />
-          {errors.file && <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.file}</p>}
+          <label className="block text-sm font-semibold mb-3">
+            Upload Prescription (PDF or Image) <span className="text-red-500">*</span>
+          </label>
+          <div className={`relative border-2 border-dashed rounded-2xl p-8 text-center transition-all duration-300 ${
+            errors.file 
+              ? 'border-red-500 bg-red-50/50 dark:bg-red-900/10' 
+              : 'border-gray-300 dark:border-gray-600 hover:border-primary-400 dark:hover:border-primary-500 bg-gray-50/50 dark:bg-gray-800/30'
+          }`}>
+            <input
+              type="file"
+              accept=".jpg,.jpeg,.png,.pdf"
+              onChange={handleFileChange}
+              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+              id="file-upload"
+            />
+            <div className="space-y-3">
+              <div className="mx-auto w-12 h-12 rounded-full bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center">
+                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+              </div>
+              <div>
+                <p className={`text-sm font-semibold ${isDarkMode ? 'text-gray-200' : 'text-gray-700'}`}>
+                  Click to upload or drag and drop
+                </p>
+                <p className={`text-xs mt-1 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
+                  PDF, PNG, JPG up to 10MB
+                </p>
+              </div>
+              {file && (
+                <p className="text-sm text-primary-600 dark:text-primary-400 font-medium">
+                  Selected: {file.name}
+                </p>
+              )}
+            </div>
+          </div>
+          {errors.file && <p className="mt-2 text-sm text-red-600 dark:text-red-400">{errors.file}</p>}
         </div>
 
         <button
           type="submit"
           disabled={isSubmitting}
-          className={`w-full py-3 rounded-lg text-white font-medium transition-colors duration-200 ${
-            isSubmitting ? 'bg-primary-400' : 'bg-primary-600 hover:bg-primary-700'
+          className={`w-full py-4 rounded-xl text-white font-semibold text-base transition-all duration-300 shadow-lg transform hover:scale-[1.02] ${
+            isSubmitting 
+              ? 'bg-primary-400 cursor-not-allowed' 
+              : 'bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 shadow-primary-500/50 hover:shadow-xl hover:shadow-primary-500/60'
           }`}
         >
-          {isSubmitting ? 'Submitting...' : 'Submit Order'}
+          {isSubmitting ? (
+            <span className="flex items-center justify-center">
+              <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+              </svg>
+              Submitting...
+            </span>
+          ) : (
+            'Submit Order'
+          )}
         </button>
       </form>
+      </div>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTheme } from '../../contexts/ThemeContext';
 
 function FormInput({
   label,
@@ -13,6 +14,7 @@ function FormInput({
   showPasswordToggle = false,
   disabled = false,
 }) {
+  const { isDarkMode } = useTheme();
   const [isFocused, setIsFocused] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
@@ -22,10 +24,10 @@ function FormInput({
     <div className={`relative ${className}`}>
       <label 
         htmlFor={name}
-        className={`block text-sm font-medium transition-colors duration-200 ${
+        className={`block text-sm font-semibold mb-2 transition-colors duration-200 ${
           error 
             ? 'text-red-600 dark:text-red-400'
-            : 'text-gray-700 dark:text-gray-300'
+            : isDarkMode ? 'text-gray-200' : 'text-gray-700'
         }`}
       >
         {label}
@@ -44,15 +46,17 @@ function FormInput({
           placeholder={placeholder}
           disabled={disabled}
           className={`
-            block w-full px-4 py-3 rounded-lg
-            border-2 transition-all duration-200
+            block w-full px-4 py-3 rounded-xl
+            border-2 transition-all duration-300
             focus:outline-none focus:ring-2 focus:ring-offset-2
             ${error
-              ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
-              : 'border-gray-300 dark:border-gray-600 focus:border-primary-500 focus:ring-primary-500'
+              ? 'border-red-500 focus:border-red-500 focus:ring-red-500 bg-red-50/50 dark:bg-red-900/10'
+              : isFocused
+                ? 'border-primary-500 focus:border-primary-500 focus:ring-primary-500 bg-primary-50/30 dark:bg-primary-900/10'
+                : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800/50'
             }
-            ${isFocused ? 'shadow-sm' : ''}
-            dark:bg-gray-800 dark:text-white
+            ${isFocused ? 'shadow-lg shadow-primary-500/20' : 'shadow-sm'}
+            dark:text-white
             ${disabled ? 'bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400 cursor-not-allowed opacity-75' : ''}
           `}
         />

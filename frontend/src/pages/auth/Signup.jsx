@@ -102,14 +102,24 @@ function Signup() {
   };
 
   return (
-    <div className={`min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 ${isDarkMode ? 'bg-gray-900 text-white' : 'bg-white text-gray-900'}`}>
+    <div className={`min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden ${
+      isDarkMode 
+        ? 'bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white' 
+        : 'bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 text-gray-900'
+    }`}>
+      {/* Animated background */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className={`absolute top-20 right-20 w-72 h-72 rounded-full blur-3xl opacity-20 ${isDarkMode ? 'bg-primary-500' : 'bg-primary-400'}`}></div>
+        <div className={`absolute bottom-20 left-20 w-72 h-72 rounded-full blur-3xl opacity-20 ${isDarkMode ? 'bg-accent-500' : 'bg-accent-400'}`}></div>
+      </div>
+
       {/* Back Button */}
       <Link
         to="/"
-        className={`fixed top-6 left-6 z-50 p-2 flex items-center space-x-2 rounded-lg transition-all duration-200 group ${
+        className={`fixed top-6 left-6 z-50 p-3 flex items-center space-x-2 rounded-xl backdrop-blur-md transition-all duration-200 group border ${
           isDarkMode 
-            ? 'text-gray-400 hover:text-white hover:bg-gray-800/70' 
-            : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
+            ? 'text-gray-300 hover:text-white bg-gray-800/50 border-gray-700 hover:border-primary-500/50' 
+            : 'text-gray-700 hover:text-gray-900 bg-white/80 border-gray-200 hover:border-primary-300 shadow-lg'
         }`}
       >
         <svg 
@@ -120,32 +130,46 @@ function Signup() {
         >
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
         </svg>
-        <span className="text-sm font-medium">Back to Home</span>
+        <span className="text-sm font-medium">Back</span>
       </Link>
 
-      <div className="max-w-md w-full">
-        <div className={`rounded-2xl border p-6 sm:p-8 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
-          isDarkMode ? 'bg-gray-900/80 border-gray-700 hover:border-primary-700' : 'bg-white border-gray-200 hover:border-primary-300'
+      <div className="max-w-md w-full relative z-10">
+        <div className={`rounded-3xl backdrop-blur-xl border p-8 sm:p-10 transition-all duration-300 transform hover:scale-[1.02] shadow-2xl ${
+          isDarkMode 
+            ? 'bg-gradient-to-br from-gray-800/90 to-gray-900/90 border-gray-700/50 shadow-gray-900/50' 
+            : 'bg-white/90 border-gray-200/50 shadow-xl'
         }`}>
           {/* Header */}
-          <div className="space-y-2">
-            <Link to="/" className="flex justify-center items-center mb-4">
-              <span className="ml-2 text-2xl font-bold text-primary-600">PharmaCare</span>
-            </Link>
-            <h2 className={`text-center text-3xl font-extrabold ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>Create your account</h2>
-            <p className={`mt-1 text-center text-sm ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
+          <div className="space-y-4 text-center mb-8">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-primary-500 to-accent-500 shadow-lg shadow-primary-500/50 mb-4">
+              <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+              </svg>
+            </div>
+            <h2 className={`text-3xl font-bold ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+              Create Account
+            </h2>
+            <p className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
               Already have an account?{' '}
-              <Link to="/signin" className="font-medium text-primary-600 hover:text-primary-500">Sign in</Link>
+              <Link to="/signin" className="font-semibold text-primary-600 hover:text-primary-700 transition-colors">
+                Sign in
+              </Link>
             </p>
           </div>
 
           {/* API / Validation message */}
           {apiMessage && (
-            <div className="mt-4 text-center text-sm text-red-600 dark:text-red-400">{apiMessage}</div>
+            <div className={`mb-6 p-4 rounded-xl text-sm text-center ${
+              apiMessage.includes('successful') 
+                ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300' 
+                : 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300'
+            }`}>
+              {apiMessage}
+            </div>
           )}
 
           {/* Form */}
-          <form className="space-y-4 mt-6" onSubmit={handleSubmit}>
+          <form className="space-y-5" onSubmit={handleSubmit}>
           <FormInput label="Name" name="name" value={formData.name} onChange={handleChange} error={errors.name} required placeholder="Full Name" />
 
           <FormSelect label="Age" name="age" value={formData.age} onChange={handleChange} options={AGE_OPTIONS} error={errors.age} required placeholder="Select Age" />
@@ -184,7 +208,25 @@ function Signup() {
           </div>
 
           {/* Submit */}
-          <button type="submit" disabled={isLoading} className={`w-full flex justify-center py-3 px-4 border border-transparent rounded-md text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition ${isLoading ? 'opacity-75 cursor-not-allowed' : ''}`}>{isLoading ? 'Signing up…' : 'Sign Up'}</button>
+          <button 
+            type="submit" 
+            disabled={isLoading} 
+            className={`w-full flex justify-center items-center py-4 px-4 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 shadow-lg shadow-primary-500/50 hover:shadow-xl hover:shadow-primary-500/60 transform hover:scale-[1.02] transition-all duration-300 ${
+              isLoading ? 'opacity-75 cursor-not-allowed' : ''
+            }`}
+          >
+            {isLoading ? (
+              <>
+                <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+                </svg>
+                Signing up…
+              </>
+            ) : (
+              'Create Account'
+            )}
+          </button>
           </form>
         </div>
       </div>

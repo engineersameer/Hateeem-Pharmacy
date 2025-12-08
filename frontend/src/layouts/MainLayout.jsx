@@ -27,7 +27,7 @@ function MainLayout({ children }) {
             {/* Company Info */}
             <div>
               <h3 className={`text-lg font-semibold ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-                PharmaCare
+                MedExpress
               </h3>
               <p className={`mt-2 text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
                 Your trusted healthcare partner, providing quality pharmaceutical services 24/7.
@@ -65,7 +65,7 @@ function MainLayout({ children }) {
               </h3>
               <ul className="mt-2 space-y-2">
                 <li className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-                  <span className="font-medium">Email:</span> info@pharmacare.com
+                  <span className="font-medium">Email:</span> info@medexpress.com
                 </li>
                 <li className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
                   <span className="font-medium">Phone:</span> +1 (555) 123-4567
@@ -79,7 +79,7 @@ function MainLayout({ children }) {
 
           <div className="mt-8 pt-8 border-t border-gray-200 dark:border-gray-700">
             <p className={`text-center text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-              © {new Date().getFullYear()} PharmaCare. All rights reserved.
+              © {new Date().getFullYear()} MedExpress. All rights reserved.
             </p>
           </div>
         </div>
